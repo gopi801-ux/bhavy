@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-color: #ffd6e0;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Center container */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+}
+
+/* Title */
+h1 {
+    color: #ff4d6d;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 45%;
+}
+
+#startBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#stopBtn {
+    background-color: #ff85a2;
+    color: white;
+}
+
+/* Love text */
+.love {
+    position: absolute;
+    color: #d63384;
+    font-size: 16px;
+    animation: float 2.5s linear;
+    white-space: nowrap;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100px); opacity: 0; }
+}
+
+/* Falling hearts */
+.heart {
+    position: absolute;
+    font-size: 16px;
+    color: #ff4d6d;
+    animation: fall linear;
+}
+
+@keyframes fall {
+    from { transform: translateY(-50px); }
+    to { transform: translateY(100vh); }
+}
+
+/* Final screen */
+#finalScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ff4d6d;
+    color: white;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.5em;
+    padding: 20px;
+    flex-direction: column;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💖 For You 💖</h1>
+    <div style="display: flex; justify-content: center;">
+        <button id="startBtn">Start 💌</button>
+        <button id="stopBtn">Stop 🛑</button>
+    </div>
+</div>
+
+<div id="finalScreen">
+    💖 This is how much I love you 💖<br><br>
+    Endless. Forever. Always. ❤️
+</div>
+
+<script>
+let loveInterval;
+let heartInterval;
+
+document.getElementById("startBtn").onclick = function() {
+    loveInterval = setInterval(createLove, 200);
+    heartInterval = setInterval(createHeart, 300);
+};
+
+document.getElementById("stopBtn").onclick = function() {
+    clearInterval(loveInterval);
+    clearInterval(heartInterval);
+    document.getElementById("finalScreen").style.display = "flex";
+};
+
+// Create love text
+function createLove() {
+    let msg = document.createElement("div");
+    msg.className = "love";
+    msg.innerText = "I love you Bhavy ❤️";
+
+    msg.style.left = Math.random() * (window.innerWidth - 150) + "px";
+    msg.style.top = Math.random() * (window.innerHeight - 50) + "px";
+
+    document.body.appendChild(msg);
+
+    setTimeout(() => msg.remove(), 2500);
+}
+
+// Create falling hearts
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
